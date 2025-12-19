@@ -22,7 +22,7 @@ def read_item(item_id: int, q: Optional[str] = None):
 @app.get("/webhook", status_code=200)
 async def webhook(hub_mode: Annotated[str, Query(alias="hub.mode")],
                   hub_challenge: Annotated[str, Query(alias="hub.challenge")],
-                  hub_verify: Annotated[str, Query(alias="hub.verify")]):
+                  hub_verify: Annotated[str, Query(alias="hub.verify_token")]):
     if hub_mode == "subscribe" and hub_verify == WHATSAPP_VERIFY_TOKEN:
         return hub_challenge
     else:
